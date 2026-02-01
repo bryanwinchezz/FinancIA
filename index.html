@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinancIA</title>
+    <!-- Fonte Inter (Tipografia Profissional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <!-- Markdown Parser (para respostas da IA) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        :root {
+            /* Palette Pro (Light) */
+            --bg-body: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-input: #f8fafc;
+            --primary: #2563eb;
+            --primary-rgb: 37, 99, 235;
+            --primary-hover: #1d4ed8;
+            --success: #059669;
+            --danger: #dc2626;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 16px;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --modal-overlay: rgba(15, 23, 42, 0.6);
+
+            /* AI Colors */
+            --ai-gradient: linear-gradient(135deg, #2563eb 0%, #9333ea 100%);
+
+            /* Folder Colors (12 Total) */
+            --f-blue: #3b82f6;
+            --f-red: #ef4444;
+            --f-green: #10b981;
+            --f-yellow: #f59e0b;
+            --f-purple: #8b5cf6;
+            --f-gray: #6b7280;
+            --f-teal: #14b8a6;
+            --f-orange: #f97316;
+            --f-pink: #ec4899;
+            --f-indigo: #6366f1;
+            --f-cyan: #06b6d4;
+            --f-lime: #84cc16;
+        }
+
+        /* Dark Mode - High Tech Interface */
+        body.dark-mode {
+            --bg-body: #020617;
+            /* Slate 950 */
+            --bg-card: rgba(15, 23, 42, 0.85);
+            --bg-input: #1e293b;
+            --primary: #60a5fa;
+            /* Blue 400 */
+            --primary-rgb: 96, 165, 250;
+            --primary-hover: #93c5fd;
+            --success: #34d399;
+            --danger: #f87171;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.7);
+            --modal-overlay: rgba(0, 0, 0, 0.85);
+            color-scheme: dark;
+            --ai-gradient: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background-image: radial-gradient(circle at top right, rgba(var(--primary-rgb), 0.05) 0%, transparent 40%);
+        }
+
+        /* --- COMPONENTES VISUAIS --- */
+
+        /* Glassmorphism Classes */
+        .glass {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .glass {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .brand {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            -webkit-text-fill-color: initial;
+            /* Ícone mantém cor sólida */
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-icon:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            padding: 30px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Espaçamento melhorado para a tabela de despesas */
+        .card-expenses {
+            margin-top: 40px;
+            /* Mais "respiro" visual */
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        /* Inputs Ghost (Ajuste de visibilidade) */
+        .input-ghost {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            width: 100%;
+            outline: none;
+            padding: 0;
+            transition: all 0.3s;
+            font-feature-settings: "tnum";
+            /* Números tabulares */
+        }
+
+        .input-ghost:hover {
+            border-bottom-color: var(--border);
+        }
+
+        .input-ghost:focus {
+            border-bottom-color: var(--primary);
+        }
+
+        /* CORREÇÃO DO PLACEHOLDER */
+        .input-ghost::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+            /* Mais visível no light mode */
+        }
+
+        body.dark-mode .input-ghost::placeholder {
+            opacity: 0.3;
+        }
+
+        /* Inputs Padrão */
+        .form-control {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px 16px;
+            border-radius: 10px;
+            width: 100%;
+            outline: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15);
+        }
+
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .big-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.03em;
+            font-feature-settings: "tnum";
+        }
+
+        /* --- TABELA OTIMIZADA --- */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            background: var(--bg-input);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 8px 15px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-card);
+            transition: background 0.2s;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: var(--bg-input);
+        }
+
+        /* Animação de entrada da linha */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        tbody tr {
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        .cell-input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            color: var(--text-main);
+            padding: 8px;
+            outline: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .cell-input:focus,
+        .cell-input:hover {
+            background: var(--bg-input);
+            border-color: var(--border);
+        }
+
+        select.cell-input {
+            cursor: pointer;
+        }
+
+        option {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        /* Botões */
+        .btn {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.35);
+        }
+
+        .btn-ai {
+            background: var(--ai-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-ai:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(147, 51, 234, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            color: var(--text-main);
+            background: var(--bg-input);
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+        }
+
+        .btn-danger-text {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-danger-text:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* --- GALERIA --- */
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            background: var(--bg-input);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .breadcrumb span {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb span:hover {
+            color: var(--text-main);
+        }
+
+        .breadcrumb span.active {
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: default;
+        }
+
+        .gallery-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 15px;
+            min-height: 200px;
+            border: 2px dashed transparent;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+            padding: 10px;
+        }
+
+        .gallery-content.drag-over {
+            border-color: var(--primary);
+            background: rgba(var(--primary-rgb), 0.03);
+        }
+
+        .g-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            border: 1px solid transparent;
+            background: transparent;
+        }
+
+        /* Efeito de hover mais suave */
+        .g-item:hover {
+            background: var(--bg-input);
+            border-color: var(--border);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .g-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.9);
+        }
+
+        .g-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .g-item:hover .g-icon {
+            transform: scale(1.1);
+        }
+
+        .g-name {
+            font-size: 0.8rem;
+            color: var(--text-main);
+            font-weight: 500;
+            line-height: 1.3;
+            word-break: break-word;
+            max-width: 100%;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .folder-icon {
+            color: var(--folder-blue);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .file-icon {
+            color: var(--danger);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+        }
+
+        .back-icon {
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        /* MENU DE CONTEXTO */
+        .context-menu {
+            position: absolute;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.2);
+            min-width: 180px;
+            display: none;
+            z-index: 500;
+            overflow: hidden;
+            flex-direction: column;
+            padding: 6px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .context-menu.active {
+            display: flex;
+            animation: fadeInScale 0.15s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .ctx-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            border-radius: 8px;
+            transition: all 0.1s;
+        }
+
+        .ctx-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .ctx-item.danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* MODAL (Melhorado - Z-Index Aumentado) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-overlay);
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 450px;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            max-height: 85vh;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-card.large {
+            max-width: 800px;
+            /* Mais largo para respostas da IA */
+            height: 80vh;
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            /* Aumentado para leitura */
+        }
+
+        /* Markdown Styles in Modal (IA Responses) */
+        .ai-response h1,
+        .ai-response h2,
+        .ai-response h3 {
+            color: var(--text-main);
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .ai-response ul,
+        .ai-response ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .ai-response li {
+            margin-bottom: 8px;
+        }
+
+        .ai-response strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .ai-response p {
+            margin-bottom: 15px;
+        }
+
+        .ai-response blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+            margin-left: 0;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 5px;
+        }
+
+        .color-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .color-dot.selected {
+            border-color: var(--text-main);
+            transform: scale(1.15);
+        }
+
+        #pdf-viewer {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+            background: #f1f5f9;
+        }
+
+        /* Helpers */
+        .text-success {
+            color: var(--success);
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-ai {
+            background: var(--ai-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            @page {
+                margin: 15mm;
+                /* Margem segura para não colar na borda */
+                size: auto;
+            }
+
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+
+            .card {
+                break-inside: avoid;
+                margin-bottom: 20px;
+                box-shadow: none !important;
+                border: 1px solid var(--border);
+                background: var(--bg-card) !important;
+            }
+
+            /* Specific fix for Expenses Card Spacing in Print */
+            .card-expenses {
+                margin-top: 30px !important;
+                break-inside: avoid;
+            }
+
+            .input-ghost,
+            .big-value,
+            h1,
+            h2,
+            h3,
+            span,
+            div {
+                color: var(--text-main);
+            }
+        }
+
+        /* Loading Animation */
+        .fa-spin-fast {
+            animation: fa-spin 1s infinite linear;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CONTEXT MENU -->
+    <div id="context-menu" class="context-menu glass"></div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal-overlay glass">
+        <div class="modal-card" id="modal-card">
+            <div class="modal-header">
+                <span id="modal-title"></span>
+                <button class="btn-icon" onclick="modal.close()"
+                    style="width:32px;height:32px; border:none; box-shadow:none;"><i
+                        class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Input for Receipt Scan -->
+    <input type="file" id="scan-input" accept="image/*" style="display:none" onchange="ai.handleScan(this)">
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="brand">
+                <i class="fa-solid fa-microchip"></i> FinancIA
+            </div>
+            <div class="header-actions no-print">
+                <button class="btn-icon" onclick="modal.promptAPI()" title="Configurar API IA"><i
+                        class="fa-solid fa-key"></i></button>
+                <button class="btn-icon" onclick="app.toggleTheme()" title="Alternar Tema"><i
+                        class="fa-solid fa-circle-half-stroke"></i></button>
+                <button class="btn-icon" onclick="window.print()" title="Imprimir Relatório"><i
+                        class="fa-solid fa-print"></i></button>
+                <button class="btn-icon"
+                    onclick="document.getElementById('gallery-section').scrollIntoView({behavior: 'smooth'})"
+                    title="Ir para Galeria"><i class="fa-solid fa-folder-open"></i></button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CARDS -->
+        <div class="summary-grid">
+            <div class="card glass" style="border-top: 4px solid var(--primary);">
+                <div class="label"><i class="fa-solid fa-arrow-down"></i> Entradas</div>
+                <input type="text" inputmode="numeric" id="income" class="input-ghost" placeholder="Ex: 3.500,00"
+                    oninput="app.maskCurrency(this); app.updateIncome()">
+                <div class="label" style="margin-top: 8px; opacity: 0.7; font-weight: 500;">Renda Mensal Definida</div>
+            </div>
+            <div class="card glass" style="border-top: 4px solid var(--danger);">
+                <div class="label"><i class="fa-solid fa-arrow-up"></i> Saídas</div>
+                <div class="big-value text-danger" id="total-expenses">R$ 0,00</div>
+                <div class="label" style="margin-top: 8px; opacity: 0.7; font-weight: 500;">Total Acumulado</div>
+            </div>
+            <div class="card glass" style="border-top: 4px solid var(--success);">
+                <div class="label"><i class="fa-solid fa-wallet"></i> Saldo</div>
+                <div class="big-value text-success" id="balance">R$ 0,00</div>
+                <div class="label" style="margin-top: 8px; opacity: 0.7; font-weight: 500;">Disponível Agora</div>
+            </div>
+        </div>
+
+        <!-- TOOLS -->
+        <div class="tools-grid">
+            <!-- Teto -->
+            <div class="card glass">
+                <div class="flex-between">
+                    <span style="font-weight: 700; display:flex; gap:10px; align-items:center; font-size:1.1rem;"><i
+                            class="fa-solid fa-bullseye text-primary"></i> Teto de Gastos</span>
+                    <input type="text" inputmode="numeric" id="budget" class="form-control"
+                        style="width: 120px; padding: 8px; text-align:right;" placeholder="Ex: 1.200,00"
+                        oninput="app.maskCurrency(this); app.updateBudget()">
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="budget-bar"></div>
+                </div>
+                <div class="flex-between" style="font-size: 0.85rem; margin-top: 10px; color: var(--text-muted);">
+                    <span id="budget-msg">Defina um limite mensal</span>
+                    <strong id="budget-pct" style="color:var(--text-main)">0%</strong>
+                </div>
+            </div>
+
+            <!-- Meta -->
+            <div class="card glass">
+                <span style="font-weight: 700; display:flex; gap:10px; align-items:center; font-size:1.1rem;"><i
+                        class="fa-solid fa-rocket text-primary"></i> Sonhos & Metas</span>
+                <div style="display: flex; gap: 15px; margin-top: 15px;">
+                    <div style="flex:1">
+                        <label class="label" style="font-size:0.7rem; margin-bottom:6px;">Valor Meta</label>
+                        <input type="text" inputmode="numeric" id="goal-val" class="form-control"
+                            placeholder="Ex: 15.000,00" oninput="app.maskCurrency(this); app.calcGoal()">
+                    </div>
+                    <div style="flex:1">
+                        <label class="label" style="font-size:0.7rem; margin-bottom:6px;">Guardar/Mês</label>
+                        <input type="text" inputmode="numeric" id="goal-save" class="form-control"
+                            placeholder="Ex: 500,00" oninput="app.maskCurrency(this); app.calcGoal()">
+                    </div>
+                </div>
+                <div id="goal-result"
+                    style="font-size: 0.9rem; margin-top: 15px; color: var(--text-muted); font-weight: 500; text-align:center; padding: 8px; background: var(--bg-input); border-radius:8px;">
+                    Preencha os campos para calcular o prazo.</div>
+            </div>
+        </div>
+
+        <!-- AI Advisor (FORA DO GRID PARA PREENCHER ESPAÇO) -->
+        <div class="card glass no-print" style="position: relative; overflow: hidden; width: 100%;">
+            <div style="position: absolute; top:0; left:0; width:4px; height:100%; background: var(--ai-gradient);">
+            </div>
+            <span style="font-weight: 700; display:flex; gap:10px; align-items:center; font-size:1.1rem;">
+                <i class="fa-solid fa-brain text-ai"></i> ConsultorIA
+            </span>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; margin-bottom: 20px;">
+                Receba dicas personalizadas da inteligência artificial para otimizar seus gastos e atingir suas metas.
+            </p>
+            <button class="btn btn-ai" style="width: 100%" onclick="ai.advise()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Análise
+            </button>
+        </div>
+
+        <!-- DESPESAS (Única Tabela) -->
+        <div class="card glass card-expenses">
+            <div class="flex-between" style="margin-bottom: 25px; flex-wrap:wrap; gap:10px;">
+                <span style="font-weight: 800; font-size: 1.2rem; display:flex; align-items:center; gap:12px;"><i
+                        class="fa-solid fa-money-bills text-primary"></i> Despesas do Mês</span>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-outline btn-sm no-print"
+                        onclick="document.getElementById('scan-input').click()" title="Ler Recibo com IA">
+                        <i class="fa-solid fa-camera"></i> Scan
+                    </button>
+                    <button class="btn btn-primary btn-sm no-print" onclick="app.addExpense()">
+                        <i class="fa-solid fa-plus"></i> Adicionar
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="table-expenses">
+                    <thead>
+                        <tr>
+                            <th width="40%">Descrição</th>
+                            <th width="25%">Valor (R$)</th>
+                            <th width="30%">Categoria</th>
+                            <th width="5%" class="no-print"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-expenses"></tbody>
+                </table>
+            </div>
+            <div id="empty-state"
+                style="text-align: center; padding: 40px; color: var(--text-muted); font-style: italic;">
+                Nenhuma despesa lançada este mês.
+            </div>
+        </div>
+
+        <!-- GALERIA DE ARQUIVOS -->
+        <div id="gallery-section" class="card glass no-print" style="min-height: 450px;">
+            <div class="gallery-header">
+                <div class="breadcrumb" id="breadcrumb">
+                    <!-- JS Injected -->
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-outline" onclick="gallery.createFolderPrompt()"><i
+                            class="fa-solid fa-folder-plus"></i> Nova Pasta</button>
+                    <input type="file" id="file-upload" accept="application/pdf" style="display: none;"
+                        onchange="gallery.handleFileUpload(this)">
+                    <button class="btn btn-primary" onclick="document.getElementById('file-upload').click()"><i
+                            class="fa-solid fa-cloud-arrow-up"></i> Upload PDF</button>
+                </div>
+            </div>
+
+            <!-- Drag Area -->
+            <div id="gallery-content" class="gallery-content">
+                <!-- JS Injected -->
+            </div>
+
+            <div
+                style="margin-top: 30px; font-size: 0.8rem; color: var(--text-muted); text-align: center; opacity: 0.7;">
+                <i class="fa-regular fa-lightbulb"></i> Clique com botão direito (PC) ou segure (Mobile) para opções.
+                Arraste para organizar.
+            </div>
+        </div>
+
+        <div class="no-print" style="text-align: center; padding-bottom: 20px;">
+            <button class="btn btn-outline" style="color: var(--danger); border-color: var(--border);"
+                onclick="app.askReset()"><i class="fa-solid fa-trash-can"></i> Reiniciar Mês</button>
+        </div>
+
+    </div>
+
+    <script>
+        // API Key Handling
+        const apiKey = ""; // Environment default if available
+
+        /* * INDEXED DB (Storage) */
+        const db = {
+            dbName: 'FinanciaDB_v3',
+            db: null,
+            async init() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(this.dbName, 1);
+                    req.onupgradeneeded = (e) => {
+                        const d = e.target.result;
+                        if (!d.objectStoreNames.contains('folders')) d.createObjectStore('folders', { keyPath: 'id' });
+                        if (!d.objectStoreNames.contains('files')) {
+                            const s = d.createObjectStore('files', { keyPath: 'id' });
+                            s.createIndex('folderId', 'folderId', { unique: false });
+                        }
+                    };
+                    req.onsuccess = (e) => { this.db = e.target.result; resolve(); };
+                    req.onerror = (e) => reject(e);
+                });
+            },
+            async tx(store, mode, cb) {
+                if (!this.db) { try { await this.init(); } catch (e) { return Promise.reject(new Error("Database error")); } }
+                return new Promise((res, rej) => {
+                    if (!this.db) return rej(new Error("Database offline"));
+                    try {
+                        const t = this.db.transaction(store, mode);
+                        const s = t.objectStore(store);
+                        const req = cb(s);
+                        req.onsuccess = () => res(req.result);
+                        req.onerror = () => rej(req.error);
+                    } catch (e) { rej(e); }
+                });
+            },
+            async addFolder(f) { return this.tx('folders', 'readwrite', s => s.put(f)); },
+            async getFolders() { return this.tx('folders', 'readonly', s => s.getAll()); },
+            async getFolder(id) { return this.tx('folders', 'readonly', s => s.get(id)); },
+            async deleteFolder(id) { return this.tx('folders', 'readwrite', s => s.delete(id)); },
+            async addFile(f) { return this.tx('files', 'readwrite', s => s.put(f)); },
+            async updateFile(f) { return this.tx('files', 'readwrite', s => s.put(f)); },
+            async deleteFile(id) { return this.tx('files', 'readwrite', s => s.delete(id)); },
+            async getFilesByFolder(fid) {
+                return new Promise((res, rej) => {
+                    if (!this.db) return this.tx('files', 'readonly', () => { }).then(() => this.getFilesByFolder(fid)).catch(rej);
+                    try {
+                        const t = this.db.transaction('files', 'readonly');
+                        const i = t.objectStore('files').index('folderId');
+                        const r = i.getAll(fid);
+                        r.onsuccess = () => res(r.result);
+                        r.onerror = () => rej(r.error);
+                    } catch (e) { rej(e); }
+                });
+            }
+        };
+
+        /* MODAL (MOVED UP FOR SAFE HOISTING) */
+        const modal = {
+            el: document.getElementById('modal'),
+
+            open(title, body, footer = '', isLarge = false) {
+                document.getElementById('modal-title').innerText = title;
+                // Add specific class for AI responses if large
+                const bodyEl = document.getElementById('modal-body');
+                bodyEl.innerHTML = body;
+                if (isLarge) bodyEl.classList.add('ai-response');
+                else bodyEl.classList.remove('ai-response');
+
+                document.getElementById('modal-footer').innerHTML = footer;
+                const c = document.getElementById('modal-card');
+                if (isLarge) c.classList.add('large'); else c.classList.remove('large');
+                this.el.classList.add('active');
+            },
+
+            close() {
+                this.el.classList.remove('active');
+                setTimeout(() => {
+                    document.getElementById('modal-body').innerHTML = '';
+                    document.getElementById('modal-footer').innerHTML = '';
+                }, 300);
+            },
+
+            alert(t, m) { this.open(t, `<p>${m}</p>`, `<button class="btn btn-primary" onclick="modal.close()">Entendido</button>`); },
+
+            confirm(t, m, cb) {
+                const html = `<button class="btn btn-outline" id="c-cancel">Cancelar</button>
+                              <button class="btn btn-primary" id="c-confirm">Confirmar</button>`;
+                this.open(t, `<p>${m}</p>`, html);
+                requestAnimationFrame(() => {
+                    const cBtn = document.getElementById('c-confirm');
+                    if (cBtn) {
+                        document.getElementById('c-cancel').onclick = () => this.close();
+                        cBtn.onclick = () => { cb(); this.close(); };
+                    }
+                });
+            },
+
+            prompt(t, msg, cb, val = '') {
+                const body = `<p style="margin-bottom:10px; font-weight:500">${msg}</p><input id="p-in" class="form-control" value="${val}" autocomplete="off">`;
+                const foot = `<button class="btn btn-outline" id="p-cancel">Cancelar</button>
+                              <button class="btn btn-primary" id="p-save">Salvar</button>`;
+                this.open(t, body, foot);
+                requestAnimationFrame(() => {
+                    const input = document.getElementById('p-in');
+                    const saveBtn = document.getElementById('p-save');
+                    if (input && saveBtn) {
+                        input.focus();
+                        input.setSelectionRange(0, input.value.length);
+                        input.onkeyup = (e) => { if (e.key === 'Enter') saveBtn.click(); };
+                        document.getElementById('p-cancel').onclick = () => this.close();
+                        saveBtn.onclick = () => { cb(input.value); this.close(); };
+                    }
+                });
+            },
+
+            promptAPI() {
+                let currentKey = localStorage.getItem('gemini_api_key') || "";
+                this.prompt('Configuração IA', 'Insira sua chave API do Google Gemini:', (k) => {
+                    localStorage.setItem('gemini_api_key', k);
+                    this.alert("Sucesso", "Chave API salva! As funções de IA estão prontas.");
+                }, currentKey);
+            }
+        };
+
+        /* GALLERY LOGIC (MOVED UP FOR SAFE HOISTING) */
+        const gallery = {
+            currentId: 'root',
+
+            async init() { this.render(); },
+
+            async render() {
+                const con = document.getElementById('gallery-content');
+                const bread = document.getElementById('breadcrumb');
+                con.innerHTML = '';
+
+                // Helper para ordenar ignorando Case Sensitive (Melhoria)
+                const sorter = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+
+                if (this.currentId === 'root') {
+                    bread.innerHTML = '<span class="active"><i class="fa-solid fa-house"></i> Início</span>';
+                    const folders = await db.getFolders();
+                    folders.sort(sorter).forEach(f => con.appendChild(this.mkItem(f, 'folder')));
+                } else {
+                    const f = await db.getFolders();
+                    const cur = f.find(x => x.id === this.currentId);
+                    if (!cur) { this.nav('root'); return; }
+
+                    bread.innerHTML = `<span onclick="gallery.nav('root')"><i class="fa-solid fa-house"></i> Início</span> <i class="fa-solid fa-chevron-right" style="font-size:0.7rem; opacity:0.5"></i> <span class="active">${cur.name}</span>`;
+
+                    let back = document.createElement('div');
+                    back.className = 'g-item';
+                    back.innerHTML = `<div class="g-icon back-icon"><i class="fa-solid fa-turn-up fa-rotate-270"></i></div><div class="g-name">Voltar</div>`;
+                    back.onclick = () => this.nav('root');
+                    back.ondragover = e => { e.preventDefault(); back.style.borderColor = 'var(--primary)'; };
+                    back.ondragleave = () => back.style.borderColor = 'transparent';
+                    back.ondrop = async e => {
+                        e.preventDefault();
+                        const d = JSON.parse(e.dataTransfer.getData('json'));
+                        if (d.type === 'file') await this.moveFile(d.id, 'root');
+                    };
+                    con.appendChild(back);
+                }
+
+                const files = await db.getFilesByFolder(this.currentId);
+                files.sort(sorter).forEach(f => con.appendChild(this.mkItem(f, 'file')));
+
+                if (con.children.length === 0) con.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted); font-style:italic">Pasta Vazia</div>';
+            },
+
+            mkItem(item, type) {
+                const el = document.createElement('div');
+                el.className = 'g-item';
+                el.draggable = true;
+
+                const icon = type === 'folder'
+                    ? `<div class="g-icon folder-icon" style="color:${item.color}"><i class="fa-solid fa-folder"></i></div>`
+                    : `<div class="g-icon file-icon"><i class="fa-solid fa-file-pdf"></i></div>`;
+                el.innerHTML = `${icon}<div class="g-name">${item.name}</div>`;
+
+                let taps = 0;
+                el.onclick = (e) => {
+                    taps++;
+                    setTimeout(() => {
+                        if (taps === 1) { if (type === 'folder') this.nav(item.id); else this.view(item); }
+                        else if (taps === 2) this.ctx(e, item, type);
+                        taps = 0;
+                    }, 250);
+                };
+                el.oncontextmenu = (e) => { e.preventDefault(); this.ctx(e, item, type); };
+
+                if (type === 'file') {
+                    el.ondragstart = e => {
+                        e.dataTransfer.setData('json', JSON.stringify({ type: 'file', id: item.id }));
+                        el.classList.add('dragging');
+                    };
+                    el.ondragend = () => el.classList.remove('dragging');
+                } else {
+                    el.ondragover = e => { e.preventDefault(); el.classList.add('drag-over'); };
+                    el.ondragleave = () => el.classList.remove('drag-over');
+                    el.ondrop = async e => {
+                        e.preventDefault(); el.classList.remove('drag-over');
+                        const d = JSON.parse(e.dataTransfer.getData('json'));
+                        if (d.type === 'file') await this.moveFile(d.id, item.id);
+                    };
+                }
+                return el;
+            },
+
+            ctx(e, item, type) {
+                const m = document.getElementById('context-menu');
+                m.innerHTML = `
+                    <div class="ctx-item" onclick="gallery.ren('${type}',${item.id},'${item.name}')"><i class="fa-solid fa-pen"></i> Renomear</div>
+                    ${type === 'folder' ? `<div class="ctx-item" onclick="gallery.col(${item.id})"><i class="fa-solid fa-palette"></i> Cor</div>` : ''}
+                    <div style="height:1px;background:var(--border);margin:4px 0"></div>
+                    <div class="ctx-item danger" onclick="gallery.del('${type}',${item.id})"><i class="fa-solid fa-trash"></i> Excluir</div>
+                `;
+                let x = e.pageX;
+                let y = e.pageY;
+                const menuWidth = 200;
+                const menuHeight = 150;
+                if (x + menuWidth > window.innerWidth + window.scrollX) x -= menuWidth;
+                if (y + menuHeight > document.body.scrollHeight) y -= menuHeight;
+                m.style.left = x + 'px';
+                m.style.top = y + 'px';
+                m.classList.add('active');
+            },
+
+            nav(id) { this.currentId = id; this.render(); },
+
+            async moveFile(fid, tid) {
+                if (fid === tid) return;
+                const files = await db.getFilesByFolder(this.currentId);
+                const f = files.find(x => x.id === fid);
+                if (f) { f.folderId = tid; await db.updateFile(f); this.render(); }
+            },
+
+            createFolderPrompt() {
+                modal.prompt('Nova Pasta', 'Nome da pasta:', async (n) => {
+                    if (n) { await db.addFolder({ id: Date.now(), name: n, color: 'var(--f-blue)' }); this.render(); }
+                });
+            },
+
+            async handleFileUpload(inp) {
+                if (inp.files[0]) {
+                    const f = inp.files[0];
+                    if (f.type !== 'application/pdf') return modal.alert('Formato Inválido', 'Por favor, envie apenas arquivos PDF.');
+
+                    document.body.style.cursor = 'wait';
+                    const btn = document.querySelector('.btn-primary[onclick*="file-upload"]');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando...';
+
+                    try {
+                        const r = new FileReader();
+                        r.onload = async (e) => {
+                            const b = new Blob([new Uint8Array(e.target.result)], { type: 'application/pdf' });
+                            await db.addFile({ id: Date.now(), name: f.name, data: b, folderId: this.currentId });
+                            this.render();
+                            document.body.style.cursor = 'default';
+                            btn.innerHTML = originalText;
+                        };
+                        r.onerror = () => {
+                            modal.alert('Erro', 'Falha ao ler o arquivo.');
+                            document.body.style.cursor = 'default';
+                            btn.innerHTML = originalText;
+                        };
+                        r.readAsArrayBuffer(f);
+                    } catch (err) {
+                        modal.alert('Erro', 'Ocorreu um erro inesperado.');
+                        document.body.style.cursor = 'default';
+                        btn.innerHTML = originalText;
+                    }
+                    inp.value = '';
+                }
+            },
+
+            async view(item) {
+                const u = URL.createObjectURL(item.data);
+                modal.open(item.name, `<iframe id="pdf-viewer" src="${u}"></iframe>`, '', true);
+            },
+
+            del(type, id) {
+                document.getElementById('context-menu').classList.remove('active');
+                modal.confirm('Excluir Item', 'Tem certeza? Esta ação não pode ser desfeita.', async () => {
+                    if (type === 'folder') {
+                        const files = await db.getFilesByFolder(id);
+                        for (let f of files) await db.deleteFile(f.id);
+                        await db.deleteFolder(id);
+                    } else await db.deleteFile(id);
+                    this.render();
+                });
+            },
+
+            ren(type, id, old) {
+                document.getElementById('context-menu').classList.remove('active');
+                modal.prompt('Renomear', 'Novo nome:', async (n) => {
+                    if (n) {
+                        if (type === 'folder') { const x = await db.getFolder(id); x.name = n; await db.addFolder(x); }
+                        else { const fs = await db.getFilesByFolder(this.currentId); const x = fs.find(z => z.id === id); x.name = n; await db.updateFile(x); }
+                        this.render();
+                    }
+                }, old);
+            },
+
+            col(id) {
+                document.getElementById('context-menu').classList.remove('active');
+                const colors = [
+                    'var(--f-blue)', 'var(--f-red)', 'var(--f-green)', 'var(--f-yellow)', 'var(--f-purple)', 'var(--f-gray)',
+                    'var(--f-teal)', 'var(--f-orange)', 'var(--f-pink)', 'var(--f-indigo)', 'var(--f-cyan)', 'var(--f-lime)'
+                ];
+                let html = `<div class="color-options">` + colors.map(c =>
+                    `<div class="color-dot" style="background:${c}" onclick="gallery.setCol(${id}, '${c}')"></div>`
+                ).join('') + `</div>`;
+                modal.open('Personalizar Cor', html);
+            },
+
+            async setCol(id, c) {
+                const f = await db.getFolder(id);
+                f.color = c; await db.addFolder(f);
+                modal.close(); this.render();
+            }
+        };
+
+        /* AI LOGIC */
+        const ai = {
+            getKey() {
+                let k = localStorage.getItem('gemini_api_key') || "";
+                if (!k && typeof apiKey !== 'undefined' && apiKey) k = apiKey;
+                return k;
+            },
+
+            async call(prompt, imageBase64 = null, mimeType = null) {
+                const key = this.getKey();
+                if (!key) { modal.promptAPI(); return null; }
+
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${key}`;
+
+                const parts = [{ text: prompt }];
+                if (imageBase64) {
+                    parts.push({ inlineData: { mimeType: mimeType || "image/jpeg", data: imageBase64 } });
+                }
+
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: parts }] })
+                    });
+
+                    if (!response.ok) {
+                        const errData = await response.json().catch(() => ({}));
+                        throw new Error(errData.error?.message || `Erro ${response.status}: ${response.statusText}`);
+                    }
+
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (e) {
+                    console.error(e);
+                    modal.alert("Erro IA", `Falha na API: ${e.message}`);
+                    return null;
+                }
+            },
+
+            async advise() {
+                const btn = document.querySelector('.btn-ai');
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Analisando...';
+
+                const dataStr = `Renda: ${app.current.income}, Teto: ${app.current.budget}, Despesas: ${JSON.stringify(app.current.expenses.map(e => ({ d: e.desc, v: e.val, c: e.cat })))}`;
+                const prompt = `Atue como um consultor financeiro pessoal. Baseado nestes dados: ${dataStr}. Dê 3 dicas curtas e práticas para economizar ou melhorar a saúde financeira. Use formatação Markdown. Seja direto e encorajador.`;
+
+                const result = await this.call(prompt);
+                btn.innerHTML = original;
+
+                if (result) {
+                    modal.open('Análise Financeira IA', marked.parse(result), '', true); // True for Wide Modal
+                }
+            },
+
+            handleScan(input) {
+                if (input.files && input.files[0]) {
+                    const file = input.files[0];
+                    const reader = new FileReader();
+
+                    modal.open('Lendo Recibo', '<div style="text-align:center; padding:20px;"><i class="fa-solid fa-eye fa-bounce" style="font-size:3rem; color:var(--primary)"></i><p style="margin-top:15px">A IA está analisando a imagem...</p></div>', '', false);
+
+                    reader.onload = async function (e) {
+                        const base64 = e.target.result.split(',')[1];
+                        const mimeType = file.type; // Extract actual mime type from file
+
+                        // Categories list for the prompt
+                        const cats = app.categories.join(', ');
+                        const prompt = `Analise esta imagem de recibo/nota. Extraia: 1. Descrição curta do item principal ou estabelecimento. 2. Valor total (apenas numeros). 3. A categoria mais adequada entre estas: [${cats}]. Retorne APENAS um JSON no formato: { "desc": "texto", "val": numero, "cat": "categoria" }. Se não conseguir ler, retorne erro.`;
+
+                        const jsonStr = await ai.call(prompt, base64, mimeType);
+
+                        try {
+                            if (!jsonStr) throw new Error("Sem resposta da IA");
+
+                            // Clean markdown if present
+                            const cleanJson = jsonStr.replace(/```json/g, '').replace(/```/g, '').trim();
+                            const data = JSON.parse(cleanJson);
+
+                            modal.close();
+                            app.addExpense(data);
+                            modal.alert("Sucesso", `Despesa adicionada: ${data.desc} - R$ ${app.fmt(data.val)}`);
+                        } catch (err) {
+                            modal.close();
+                            if (jsonStr) {
+                                // If we got a response but failed to parse, it might be an error description
+                                modal.alert("Erro de Leitura", "Não foi possível extrair os dados. A imagem pode estar ilegível.");
+                            }
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+                input.value = ''; // Reset input
+            }
+        };
+
+        /* APP LOGIC */
+        const app = {
+            current: { income: 0, budget: 0, goal: { val: 0, save: 0 }, expenses: [] },
+            settings: { darkMode: false },
+
+            categories: [
+                'Alimentação', 'Moradia', 'Transporte', 'Saúde', 'Educação',
+                'Lazer', 'Assinaturas', 'Vestuário', 'Eletrônicos',
+                'Viagem', 'Investimentos', 'Presentes', 'Dívidas', 'Serviços', 'Outros'
+            ],
+
+            init() {
+                const d = localStorage.getItem('financia_dash_v3');
+                if (d) this.current = JSON.parse(d);
+                const s = localStorage.getItem('financia_settings');
+                if (s) this.settings = JSON.parse(s);
+                else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    this.settings.darkMode = true;
+                }
+
+                this.applyTheme();
+                this.renderAll();
+                db.init().then(() => gallery.init()).catch(err => console.error("DB Init Failed:", err));
+
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('#context-menu')) document.getElementById('context-menu').classList.remove('active');
+                });
+                window.addEventListener('scroll', () => {
+                    document.getElementById('context-menu').classList.remove('active');
+                }, { passive: true });
+            },
+
+            save() {
+                localStorage.setItem('financia_dash_v3', JSON.stringify(this.current));
+                localStorage.setItem('financia_settings', JSON.stringify(this.settings));
+                this.updateUI();
+            },
+
+            toggleTheme() { this.settings.darkMode = !this.settings.darkMode; this.applyTheme(); this.save(); },
+            applyTheme() { document.body.className = this.settings.darkMode ? 'dark-mode' : ''; },
+
+            maskCurrency(el) {
+                let v = el.value.replace(/\D/g, "");
+                v = (parseInt(v || 0) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                el.value = v;
+            },
+            parse(v) { return parseFloat(v?.replace(/\./g, '').replace(',', '.') || 0); },
+            fmt(v) { return (v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 }); },
+
+            updateIncome() { this.current.income = this.parse(document.getElementById('income').value); this.save(); },
+            updateBudget() { this.current.budget = this.parse(document.getElementById('budget').value); this.save(); },
+
+            calcGoal() {
+                const val = this.parse(document.getElementById('goal-val').value);
+                const save = this.parse(document.getElementById('goal-save').value);
+                this.current.goal = { val, save };
+                const el = document.getElementById('goal-result');
+                if (val > 0 && save > 0) {
+                    const months = Math.ceil(val / save);
+                    const years = (months / 12).toFixed(1);
+                    let txt = `Aproximadamente <b class="text-primary">${months} meses</b>`;
+                    if (months > 12) txt += ` (${years} anos)`;
+                    el.innerHTML = txt;
+                }
+                else el.innerHTML = "Preencha para calcular.";
+                this.save();
+            },
+
+            addExpense(prefillData = null) {
+                const newId = Date.now();
+                const newExp = {
+                    id: newId,
+                    desc: prefillData ? prefillData.desc : '',
+                    val: prefillData ? prefillData.val : 0,
+                    cat: prefillData ? prefillData.cat : 'Alimentação'
+                };
+
+                // Validate Category
+                if (!this.categories.includes(newExp.cat)) newExp.cat = 'Outros';
+
+                this.current.expenses.push(newExp);
+                this.renderAll();
+                this.save();
+
+                if (!prefillData) {
+                    setTimeout(() => {
+                        const inputs = document.querySelectorAll('#tbody-expenses input');
+                        if (inputs.length > 0) inputs[inputs.length - 2].focus();
+                    }, 50);
+                }
+            },
+
+            removeExpense(id) {
+                modal.confirm('Excluir Despesa', 'Tem certeza que deseja excluir esta despesa permanentemente?', () => {
+                    this.current.expenses = this.current.expenses.filter(x => x.id !== id);
+                    this.renderAll(); this.save();
+                });
+            },
+
+            updateExpense(id, field, value) {
+                const i = this.current.expenses.find(x => x.id === id);
+                if (i) {
+                    i[field] = field === 'val' ? this.parse(value) : value;
+                    this.save();
+                }
+            },
+
+            askReset() {
+                modal.confirm('Resetar Mês', 'Tem certeza que deseja apagar todos os valores financeiros? Seus arquivos na galeria permanecerão seguros.', () => {
+                    this.current = { income: 0, budget: 0, goal: { val: 0, save: 0 }, expenses: [] };
+                    this.renderAll(); this.save();
+                });
+            },
+
+            renderAll() {
+                document.getElementById('income').value = this.fmt(this.current.income);
+                document.getElementById('budget').value = this.fmt(this.current.budget);
+                document.getElementById('goal-val').value = this.fmt(this.current.goal.val);
+                document.getElementById('goal-save').value = this.fmt(this.current.goal.save);
+
+                this.calcGoal();
+
+                const tbody = document.getElementById('tbody-expenses');
+                tbody.innerHTML = '';
+
+                if (this.current.expenses.length === 0) {
+                    document.getElementById('empty-state').style.display = 'block';
+                } else {
+                    document.getElementById('empty-state').style.display = 'none';
+                    this.current.expenses.forEach(e => {
+                        let opts = this.categories.map(c => `<option ${e.cat === c ? 'selected' : ''}>${c}</option>`).join('');
+                        let tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><input class="cell-input" value="${e.desc}" placeholder="Ex: Supermercado" onchange="app.updateExpense(${e.id},'desc',this.value)"></td>
+                            <td><input type="text" inputmode="numeric" class="cell-input" value="${this.fmt(e.val)}" placeholder="Ex: 150,00" oninput="app.maskCurrency(this); app.updateExpense(${e.id},'val',this.value)"></td>
+                            <td><select class="cell-input" onchange="app.updateExpense(${e.id},'cat',this.value)">${opts}</select></td>
+                            <td class="no-print" style="text-align:center"><button class="btn-danger-text" onclick="app.removeExpense(${e.id})"><i class="fa-solid fa-trash"></i></button></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+                this.updateUI();
+            },
+
+            updateUI() {
+                const total = this.current.expenses.reduce((a, b) => a + (b.val || 0), 0);
+                const bal = (this.current.income || 0) - total;
+
+                document.getElementById('total-expenses').innerText = "R$ " + this.fmt(total);
+                const elBal = document.getElementById('balance');
+                elBal.innerText = "R$ " + this.fmt(bal);
+                elBal.className = bal >= 0 ? 'big-value text-success' : 'big-value text-danger';
+
+                const bgt = this.current.budget;
+                const bar = document.getElementById('budget-bar');
+                const pctEl = document.getElementById('budget-pct');
+                const msgEl = document.getElementById('budget-msg');
+
+                if (bgt > 0) {
+                    const p = Math.min((total / bgt) * 100, 100);
+                    bar.style.width = p + '%';
+                    bar.style.backgroundColor = total > bgt ? 'var(--danger)' : 'var(--success)';
+                    const pct = Math.round((total / bgt) * 100);
+                    pctEl.innerText = pct + '%';
+                    msgEl.innerHTML = total > bgt ? '<span class="text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Limite Excedido!</span>' : 'Dentro do limite';
+                } else {
+                    bar.style.width = '0%';
+                    pctEl.innerText = '0%';
+                    msgEl.innerText = 'Defina um limite mensal';
+                }
+            }
+        };
+
+        window.onload = () => app.init();
+
+    </script>
+</body>
+
+</html>
